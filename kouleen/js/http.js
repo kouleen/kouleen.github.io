@@ -1,7 +1,7 @@
 function httpIPUtils(){
     function ip(){
         let xhr = new XMLHttpRequest();
-        xhr.open('get', `https://www.kouleen.cn/v1/system/message/ip/address`);
+        xhr.open('get', `https://webapi.kouleen.cn/api/address/get`);
         xhr.send();
         xhr.onload = function () {
             let result = JSON.parse(xhr.response);
