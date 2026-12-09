@@ -1,160 +1,707 @@
 <!DOCTYPE html>
-<html>
-<!--head模块-->
+<html lang="zh-CN">
+
 <head>
-    <!--字符编码-->
-    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
-    <!--语言-->
-    <meta http-equiv="Content-Language" contect="zh-CN">
-    <!--移动端适配-->
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <!-- 避免IE使用兼容模式 -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <!--窗口设定-->
-    <meta http-equiv="Window-target" content="_top">
-    <!-- 针对手持设备优化，主要是针对一些老的不识别viewport的浏览器，比如黑莓 -->
-    <meta name="HandheldFriendly" content="true">
-    <!-- 微软的老式浏览器 -->
-    <meta name="MobileOptimized" content="320">
-    <!-- windows phone 点击无高光 -->
-    <meta name="msapplication-tap-highlight" content="no">
-    <!--百度禁止转码-->
-    <meta http-equiv="Cache-Control" content="no-siteapp">
-    <!--浏览器的兼容配置-->
-    <!--Microsoft Internet Explorer-->
-    <!--是否开启cleartype显示效果-->
-    <meta http-equiv="cleartype" content="on">
-    <meta name="skype_toolbar" content="skype_toolbar_parser_compatible">
-    <!--Pinned Site-->
-    <!-- IE 10 / Windows 8 -->
-    <meta name="msapplication-TileImage" content="pinned-tile-144.png">
-    <meta name="msapplication-TileColor" content="#009900">
-    <!--IE 11 / Windows 9.1-->
-    <meta name="msapplication-config" content="ieconfig.xml">
-    <!--Google Chrome-->
-    <!--禁止自动翻译-->
-    <meta name="google" value="notranslate">
-    <!--360浏览器-->
-    <!--极速模式-->
-    <meta name="renderer" content="webkit">
-    <!--QQ手机浏览器-->
-    <!--锁定屏幕在特定方向-->
-    <meta name="x5-orientation" content="portrait">
-    <!-- 全屏显示 -->
-    <meta name="x5-fullscreen" content="true">
-    <!-- 应用模式 -->
-    <meta name="x5-page-mode" content="app">
-    <!--UC浏览器-->
-    <!-- uc强制竖屏 -->
-    <meta name="screen-orientation" content="portrait">
-    <!-- UC强制全屏 -->
-    <meta name="full-screen" content="yes">
-    <!-- UC应用模式 -->
-    <meta name="browsermode" content="application">
-    <!-- 禁止自动探测手机/邮箱号码 -->
-    <meta name="format-detection" content="telphone=no, email=no">
-    <!-- Add to Home Screen添加到主屏 -->
-    <!-- 是否启用 WebApp 全屏模式 -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <!-- 设置状态栏的背景颜色,只有在 “apple-mobile-web-app-capable” content=”yes” 时生效 -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <!-- 添加到主屏后的标题 -->
-    <meta name="apple-mobile-web-app-title" content="Kouleen">
-    <!--Google Android-->
-    <meta name="theme-color" content="#CCFFFF">
-    <!-- 添加到主屏 -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <!--引入核心css-->
-    <link rel="stylesheet" href="kouleen/css/main.css"/>
-    <!--选择性引入css-->
-    <noscript>
-        <link rel="stylesheet" href="kouleen/css/noscript.css"/>
-    </noscript>
-    <!--SEO优化-->
-    <!--标题-->
-    <title>Kouleen</title>
-    <!--关键词-->
-    <meta name="keywords" content="张青,Kouleen,个人主页,引导页,导航,博客,音乐,电影,壁纸,解析,源码,教程">
-    <!--描述-->
-    <meta name="description" content="Kouleen的个人主页">
-    <!--作者 author-->
-    <meta name="author" content="Kouleen,kouleen@aliyun.com">
-    <!--搜索引擎索引方式-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>张青 · Kouleen 的个人主页</title>
+    <meta name="keywords" content="张青,Kouleen,个人主页,引导页,导航">
+    <meta name="description" content="Kouleen（张青）的个人主页与导航页">
+    <meta name="author" content="Kouleen">
     <meta name="robots" content="all">
-    <!--logo-->
-    <link rel="shortcuticon" href="favicon.ico"/>
+    <meta name="theme-color" content="#eef3fb">
+    <link rel="icon" href="favicon.ico">
+    <style>
+        /* ========== 设计 Token ========== */
+        :root {
+            --bg: #eef3fb;
+            --ink: #1e2a44;
+            --ink-soft: #5f6f87;
+            --ink-faint: #8a99b0;
+            --accent-a: #4c8dff;
+            --accent-b: #67c6ff;
+            --line: rgba(120, 150, 200, .22);
+            --card-bg: rgba(255, 255, 255, .72);
+            --card-border: rgba(255, 255, 255, .85);
+            --btn-bg: rgba(255, 255, 255, .58);
+            --shadow-card: 0 24px 70px rgba(48, 86, 160, .18), 0 2px 8px rgba(48, 86, 160, .06);
+            --shadow-btn: 0 8px 22px rgba(13, 66, 158, 0.14);
+            --radius-card: 26px;
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            color: var(--ink);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 100svh;
+            overflow-x: hidden;
+        }
+
+        /* ========== 背景装饰 ========== */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(1200px 700px at 85% -10%, #e3eeff 0%, transparent 60%),
+                radial-gradient(1000px 600px at -10% 110%, #e6f7fb 0%, transparent 55%),
+                linear-gradient(160deg, #f3f7ff 0%, #eaf1fb 55%, #eef6fb 100%);
+        }
+
+        /* 动态背景照片层：每日 Bing 图，缓慢 Ken Burns 推近 */
+        .bg-photo {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-color: var(--bg);
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1.2s ease;
+            animation: kenburns 36s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .bg-photo.ready {
+            opacity: 1;
+        }
+
+        /* 浅色磨砂遮罩：保留照片观感，可读性由磨砂卡片自身承担 */
+        .bg-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(160deg, rgba(238, 243, 251, .55) 0%,
+                    rgba(238, 243, 251, .68) 55%, rgba(238, 246, 251, .78) 100%);
+        }
+
+        @keyframes kenburns {
+            from {
+                transform: scale(1.05);
+            }
+
+            to {
+                transform: scale(1.16) translate(-1.5%, -1%);
+            }
+        }
+
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .4;
+            z-index: 0;
+            pointer-events: none;
+            animation: drift 18s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            width: 420px;
+            height: 420px;
+            top: -140px;
+            right: -100px;
+            background: radial-gradient(circle, #9cc2ff, transparent 70%);
+        }
+
+        .blob-2 {
+            width: 360px;
+            height: 360px;
+            bottom: -130px;
+            left: -110px;
+            background: radial-gradient(circle, #a7e8f0, transparent 70%);
+            animation-delay: -6s;
+        }
+
+        .blob-3 {
+            width: 260px;
+            height: 260px;
+            bottom: 8%;
+            right: 12%;
+            background: radial-gradient(circle, #c7d4ff, transparent 70%);
+            animation-delay: -12s;
+        }
+
+        @keyframes drift {
+            from {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            to {
+                transform: translate3d(-28px, 34px, 0) scale(1.08);
+            }
+        }
+
+        /* ========== 布局 ========== */
+        .stage {
+            position: relative;
+            z-index: 1;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 18px 28px;
+        }
+
+        .card {
+            width: min(92vw, 430px);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            backdrop-filter: blur(22px) saturate(1.4);
+            -webkit-backdrop-filter: blur(22px) saturate(1.4);
+            padding: 42px 34px 30px;
+            text-align: center;
+            animation: rise .9s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* ========== 头像 ========== */
+        .avatar-ring {
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+            box-shadow: 0 10px 28px rgba(76, 141, 255, .35);
+            animation: rise .9s .08s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .avatar-ring img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            background: #fff;
+        }
+
+        /* ========== 文案 ========== */
+        .name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            animation: rise .9s .16s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .handle {
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--accent-a);
+            animation: rise .9s .22s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .divider {
+            width: 46px;
+            height: 3px;
+            margin: 18px auto 22px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+            animation: rise .9s .28s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        /* ========== 主导航 ========== */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+            animation: rise .9s .34s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 6px 14px;
+            border-radius: 16px;
+            background: var(--btn-bg);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .04em;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .nav-item svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--accent-a);
+            transition: transform .25s ease;
+        }
+
+        .nav-item:hover {
+            transform: translateY(-4px);
+            border-color: rgba(76, 141, 255, .45);
+            box-shadow: var(--shadow-btn);
+        }
+
+        .nav-item:hover svg {
+            transform: scale(1.12);
+        }
+
+        .nav-item:active {
+            transform: translateY(-1px);
+        }
+
+        /* ========== 联系方式 ========== */
+        .contact {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            animation: rise .9s .4s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .contact-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--btn-bg);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+        }
+
+        .contact-btn svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--ink-soft);
+            fill: none;
+            transition: stroke .25s ease;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            border-color: rgba(76, 141, 255, .45);
+            box-shadow: var(--shadow-btn);
+        }
+
+        .contact-btn:hover svg {
+            stroke: var(--accent-a);
+        }
+
+        /* ========== 底部信息 ========== */
+        .meta {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            animation: rise .9s .46s cubic-bezier(.22, .8, .32, 1) both;
+        }
+
+        .ip-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 14px;
+            font-size: 12px;
+            color: var(--ink-faint);
+            line-height: 1.7;
+        }
+
+        .ip-row span b {
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .beian {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--ink-faint);
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+
+        .beian:hover {
+            color: var(--accent-a);
+        }
+
+        /* ========== 微信弹窗 ========== */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(30, 42, 68, .38);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .25s ease, visibility .25s ease;
+        }
+
+        .modal-mask.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            width: min(86vw, 320px);
+            background: #fff;
+            border-radius: 22px;
+            padding: 26px 24px 24px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(20, 40, 80, .3);
+            transform: translateY(16px) scale(.96);
+            transition: transform .28s cubic-bezier(.22, .8, .32, 1);
+        }
+
+        .modal-mask.open .modal {
+            transform: none;
+        }
+
+        .modal h3 {
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .modal p {
+            font-size: 12px;
+            color: var(--ink-faint);
+            margin-bottom: 16px;
+        }
+
+        .modal img {
+            width: 100%;
+            max-width: 240px;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+        }
+
+        .modal-close {
+            margin-top: 18px;
+            width: 100%;
+            height: 42px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent-a), var(--accent-b));
+            box-shadow: var(--shadow-btn);
+            font-family: inherit;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 380px) {
+            .card {
+                padding: 34px 22px 24px;
+            }
+
+            .avatar-ring {
+                width: 102px;
+                height: 102px;
+            }
+
+            .nav-grid {
+                gap: 9px;
+            }
+
+            .contact {
+                gap: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 
-<body class="is-loading">
-<!-- Wrapper -->
-<div id="wrapper">
-    <!-- Main -->
-    <section id="main">
-        <!--header模块-->
-        <header>
-            <!--头像-->
-            <span class="avatar"><img src="kouleen/image/8293549_kouleen_1607272715.jpeg" alt="582821086"/></span>
-            <!--内容-->
-            <!-- <p><a href="http://nows.fun/" title="毒鸡汤，壮士要来一碗嘛"><img src="./kouleen/image/logo.png"></a></p> -->
-        </header>
-        <!--footer模块-->
-        <footer>
-            <!--上部导航-->
-            <!--				<a href="douyin" class="fa fa-hacker-news" target="_blank>">抖音解析</a>-->
-            <!--				<a>|</a>-->
-            <!--				<a href="wangyiyun" class="fa fa-music" target="_blank>">网易热评</a>-->
-            <!--				<a>|</a>-->
-            <!--				<a href="bing" class="fa fa-picture-o" target="_blank>">必应图库</a>-->
-            <!--换行符占位，用于页面排版-->
-            <!-- <br /><br /> -->
-            <!--中部导航-->
-            <ul class="icons">
-                <li><a href="./chicken/index.html" class="fa fa-globe" target="_blank>"></a>Chicken</li>
-                <!-- <li><a href="https://movie.kouleen.top" class="fa fa-film" target="_blank>"></a>电影</li> -->
-                <!-- <li><a href="https://musical.kouleen.top" class="fa fa-music" target="_blank>"></a>音乐</li> -->
-                <!--					<li><a href="picture" class="fa fa-picture-o" target="_blank>"></a>图片</li>-->
-                <li><a href="./renxi/index.html" class="fa fa-heartbeat" target="_blank>"></a>Heart</li>
-                <li><a href="./game/index.html" class="fa-server" target="_blank>"></a>Game</li>
-                <!--					<li><a href="https://photo.kouleen.top" class="fa fa-camera" target="_blank>"></a>相册</li>-->
-            </ul>
-            <!--联系方式-->
-            <a href="http://wpa.qq.com/msgrd?v=3&uin=582821086&site=qq&menu=yes" class="fa fa-qq"
-               target="_blank>">QQ</a>
-            <!--				<a>|</a>-->
-            <a href="javascript:;" class="fa fa-weixin weixin">微信</a>
-            <!--				<a>|</a>-->
-            <!--				<a href="https://weibo.com/u/5664350965" class="fa fa-weibo" target="_blank>">微博</a>-->
-            <!--				<a>|</a>-->
-            <a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=JE9LUUhBQUpkQktcSUVNSApHS0k"
-               class="fa fa-envelope" target="_blank>">邮箱</a>
-        </footer>
-    </section>
-    <!-- Footer -->
-    <footer id="footer">
-        <ul class="copyright">
-            <!--IP信息模块-->
-            <li id="ipaddress">您的IP：</li>
-            <li id="ipnode">您的节点：</li>
-            <!--位置信息模块-->
-            <li id="ipposition">您的位置：</li>
-        </ul>
-        <!--版权信息，请勿修改！-->
-        <a href="https://beian.miit.gov.cn">鄂ICP备2020022281号-1</a>
-    </footer>
-</div>
-<script src="./kouleen/js/load.js"></script>
-<!--落叶效果-->
-<script src="kouleen/js/jquery.min.js"></script>
-<script src="kouleen/js/su.js"></script>
-<script src="./kouleen/js/body.js"></script>
-<script src="./kouleen/js/http.js"></script>
-<!--动态背景特效-->
-<script type="text/javascript" color="0,0,255" opacity='0.7' zIndex="-2" count="200"
-        src="kouleen/js/canvas-nest.min.js"></script>
-<!-- 禁止右键和禁止选中文字 -->
-<body onselectstart="return false" oncontextmenu=self.event.returnValue=false></body>
-<!-- 背景音乐代码 -->
-<!-- <audio autoplay="autoplay" loop="loop" src="./kouleen/mp3/莫叫姐姐-不该用情.mp3" type="audio/mp3"></audio> -->
+<body>
+    <div class="bg" aria-hidden="true">
+        <div class="bg-photo" id="bgPhoto"></div>
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+        <div class="bg-mask"></div>
+    </div>
+
+    <main class="stage">
+        <section class="card" aria-label="个人主页">
+            <div class="avatar-ring">
+                <img src="kouleen/image/8293549_kouleen_1607272715.jpeg" alt="张青的头像" width="118" height="118">
+            </div>
+
+            <h1 class="name">张青</h1>
+            <p class="handle">Kouleen</p>
+            <div class="divider" aria-hidden="true"></div>
+
+            <nav class="nav-grid" aria-label="站点导航">
+                <a class="nav-item" href="./chicken/index.html" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"></path>
+                    </svg>
+                    <span>Chicken</span>
+                </a>
+                <a class="nav-item" href="./renxi/index.html" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path
+                            d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.4l8.8-8.7a5 5 0 0 0 0-7.1z">
+                        </path>
+                    </svg>
+                    <span>Heart</span>
+                </a>
+                <a class="nav-item" href="./game/index.html" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 12h4M8 10v4"></path>
+                        <circle cx="15.5" cy="11" r=".8" fill="currentColor" stroke="none"></circle>
+                        <circle cx="17.5" cy="13.5" r=".8" fill="currentColor" stroke="none"></circle>
+                        <rect x="2" y="6" width="20" height="12" rx="5"></rect>
+                    </svg>
+                    <span>Game</span>
+                </a>
+            </nav>
+
+            <div class="contact">
+                <a class="contact-btn"
+                    href="http://wpa.qq.com/msgrd?v=3&uin=582821086&site=qq&menu=yes"
+                    target="_blank" rel="noopener noreferrer" aria-label="QQ 联系我">
+                    <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.6-.8L3 20l1-4.6A8.4 8.4 0 1 1 21 11.5z"></path>
+                    </svg>
+                </a>
+                <button class="contact-btn" id="wechatBtn" type="button" aria-label="查看微信二维码"
+                    aria-haspopup="dialog">
+                    <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M9.5 4C5.9 4 3 6.4 3 9.5c0 1.7.9 3.3 2.4 4.3L4.7 16l2.5-1.3c.7.2 1.5.3 2.3.3"></path>
+                        <path d="M21 14.2c0-2.7-2.5-4.9-5.6-4.9s-5.6 2.2-5.6 4.9 2.5 4.9 5.6 4.9c.7 0 1.3-.1 1.9-.3l2 1-.5-1.8c1.4-.9 2.2-2.3 2.2-3.8z"></path>
+                    </svg>
+                </button>
+                <a class="contact-btn"
+                    href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=JE9LUUhBQUpkQktcSUVNSApHS0k"
+                    target="_blank" rel="noopener noreferrer" aria-label="发送邮件">
+                    <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                        <path d="m4 7 8 6 8-6"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="meta">
+                <div class="ip-row" id="ipRow">
+                    <span>IP：<b id="ipAddr">获取中…</b></span>
+                    <span>节点：<b id="ipNode">获取中…</b></span>
+                    <span>位置：<b id="ipPos">获取中…</b></span>
+                </div>
+                <a class="beian" href="https://beian.miit.gov.cn" target="_blank"
+                    rel="noopener noreferrer">鄂ICP备2020022281号-1</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 微信二维码弹窗 -->
+    <div class="modal-mask" id="wechatModal" role="dialog" aria-modal="true" aria-labelledby="wechatTitle"
+        hidden>
+        <div class="modal">
+            <h3 id="wechatTitle">微信扫码加我</h3>
+            <p>长按二维码或截图后在微信中识别</p>
+            <img src="kouleen/image/009.png" alt="微信二维码" width="240" height="240">
+            <button class="modal-close" id="wechatClose" type="button">关 闭</button>
+        </div>
+    </div>
+
+    <script>
+        /* ========== 微信弹窗（点击触发，适配触屏） ========== */
+        (function () {
+            var mask = document.getElementById('wechatModal');
+            var openBtn = document.getElementById('wechatBtn');
+            var closeBtn = document.getElementById('wechatClose');
+            var lastFocus = null;
+
+            function open() {
+                lastFocus = document.activeElement;
+                mask.hidden = false;
+                requestAnimationFrame(function () { mask.classList.add('open'); });
+                closeBtn.focus();
+            }
+
+            function close() {
+                mask.classList.remove('open');
+                setTimeout(function () { mask.hidden = true; }, 250);
+                if (lastFocus) lastFocus.focus();
+            }
+
+            openBtn.addEventListener('click', open);
+            closeBtn.addEventListener('click', close);
+            mask.addEventListener('click', function (e) {
+                if (e.target === mask) close();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !mask.hidden) close();
+            });
+        })();
+
+        /* ========== 动态背景：Bing 随机历史大片，每次刷新不同，三级降级保证不空白 ========== */
+        (function () {
+            var RANDOM_BING = 'https://bing.biturl.top/?resolution=1920&format=json&index=random&mkt=zh-CN';
+            var DAILY_BING = 'https://api.suyanw.cn/api/bing.php';
+            var LOCAL_BG = 'kouleen/image/bg.jpg';
+            var el = document.getElementById('bgPhoto');
+
+            function apply(src) {
+                el.style.backgroundImage = 'url("' + src + '")';
+                el.classList.add('ready');
+            }
+
+            function preload(src) {
+                return new Promise(function (resolve) {
+                    var img = new Image();
+                    img.onload = function () { resolve(true); };
+                    img.onerror = function () { resolve(false); };
+                    img.src = src;
+                });
+            }
+
+            function fetchJSON(url, timeout) {
+                var ctrl = new AbortController();
+                var timer = setTimeout(function () { ctrl.abort(); }, timeout);
+                return fetch(url, { signal: ctrl.signal })
+                    .then(function (resp) {
+                        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                        return resp.json();
+                    })
+                    .finally(function () { clearTimeout(timer); });
+            }
+
+            /* 主链路：随机 Bing 图 → 预加载成功后再上屏，避免闪空白 */
+            fetchJSON(RANDOM_BING, 5000)
+                .then(function (data) {
+                    if (!data || !data.url) throw new Error('返回无图片地址');
+                    return preload(data.url).then(function (ok) {
+                        if (!ok) throw new Error('图片预加载失败');
+                        apply(data.url);
+                    });
+                })
+                /* 降级1：当日 Bing 直链；降级2：本地图 */
+                .catch(function () {
+                    return preload(DAILY_BING).then(function (ok) {
+                        apply(ok ? DAILY_BING : LOCAL_BG);
+                    });
+                });
+        })();
+
+        /* ========== IP 信息：中文库优先，英文库兜底，失败只显示“未知”，不伪造数据 ========== */
+        (function () {
+            var IP_API = 'https://webapi.kouleen.cn/api/address/get';
+            var CN_GEO_API = function (ip) { return 'https://api.vore.top/api/IPdata?ip=' + encodeURIComponent(ip); };
+            var EN_GEO_API = function (ip) { return 'https://api.ip.sb/geoip/' + encodeURIComponent(ip); };
+            var TIMEOUT = 5000;
+
+            var addrEl = document.getElementById('ipAddr');
+            var nodeEl = document.getElementById('ipNode');
+            var posEl = document.getElementById('ipPos');
+
+            function render(ip, isp, location) {
+                addrEl.textContent = ip || '未知';
+                nodeEl.textContent = isp || '未知';
+                posEl.textContent = location || '未知';
+            }
+
+            function fetchJSON(url) {
+                var ctrl = new AbortController();
+                var timer = setTimeout(function () { ctrl.abort(); }, TIMEOUT);
+                return fetch(url, { signal: ctrl.signal })
+                    .then(function (resp) {
+                        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                        return resp.json();
+                    })
+                    .finally(function () { clearTimeout(timer); });
+            }
+
+            /* 英文库兜底：海外 IP 或中文库不可用时使用 */
+            function englishFallback(ip) {
+                return fetchJSON(EN_GEO_API(ip))
+                    .then(function (geo) {
+                        var location = [geo.country, geo.region, geo.city]
+                            .filter(Boolean).join(' ');
+                        render(geo.ip || ip, geo.isp, location);
+                    })
+                    .catch(function () { render(ip, '未知', '未知'); });
+            }
+
+            fetchJSON(IP_API)
+                .then(function (res) {
+                    if (!res || res.code !== 200 || !res.data) throw new Error('接口返回异常');
+                    var ip = String(res.data);
+                    return fetchJSON(CN_GEO_API(ip))
+                        .then(function (cn) {
+                            var d = cn && cn.ipdata;
+                            var location = d && [d.info1, d.info2, d.info3]
+                                .filter(Boolean).join('');
+                            if (location) {
+                                render(ip, d.isp, location);
+                            } else {
+                                return englishFallback(ip);
+                            }
+                        })
+                        .catch(function () { return englishFallback(ip); });
+                })
+                .catch(function () {
+                    render('未知', '未知', '未知');
+                });
+        })();
+    </script>
 </body>
 
 </html>
