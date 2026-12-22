@@ -4,12 +4,12 @@
         return min + Math.floor(Math.random() * (max - min + 1));
     }
 
-    function bezier(cp, t) {  
+    function bezier(cp, t) {
         var p1 = cp[0].mul((1 - t) * (1 - t));
         var p2 = cp[1].mul(2 * t * (1 - t));
         var p3 = cp[2].mul(t * t); 
         return p1.add(p2).add(p3);
-    }  
+    }
 
     function inheart(x, y, r) {
         // x^2+(y-(x^2)^(1/3))^2 = 1
